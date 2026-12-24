@@ -2,11 +2,8 @@
 
 A full-stack web application developed collaboratively as part of the **Service-Learning (Aprendizaje y Servicio, APS) programme at Comillas ICAI**. The platform was built to support the day-to-day operations of a neighbourhood association in Tres Cantos, Spain, and is currently used by the association. The user-facing interface is in Spanish.
 
-This repository is a personal portfolio presentation maintained by **Álvaro Rodríguez Mesa**. It documents the collaborative project and links to the original team repository; it does not claim that the application was developed individually.
-
 <p align="center">
   <a href="https://proyecto-aps-ten.vercel.app/">Live application</a> ·
-  <a href="https://github.com/jorgemartinb/Proyecto-APS">Original team repository</a>
 </p>
 
 ## Project overview
