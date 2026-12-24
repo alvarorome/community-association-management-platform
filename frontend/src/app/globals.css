@@ -1,0 +1,707 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f7f5;
+  --foreground: #111827;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.panel {
+  border: 1px solid #d8e0da;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(17, 24, 39, 0.06);
+  padding: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #115e59;
+}
+
+.btn-secondary {
+  border-color: #cbd5d1;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.btn-danger {
+  border-color: #991b1b;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.icon-btn {
+  width: 42px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.metric {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #dde6e0;
+  border-radius: 8px;
+  background: #f7fbf8;
+  padding: 14px 16px;
+}
+
+.metric span {
+  color: #526171;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.metric strong {
+  color: #16322f;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.calendar-head,
+.account,
+.section-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid #dbe3df;
+  border-radius: 8px;
+  background: #dbe3df;
+  gap: 1px;
+}
+
+.weekday {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff5f1;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.calendar-day {
+  min-height: 118px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  background: #ffffff;
+  color: #172033;
+  padding: 10px;
+  text-align: left;
+}
+
+.calendar-day:hover {
+  background: #f8fbf9;
+}
+
+.calendar-day.muted {
+  background: #f5f7f6;
+  color: #94a3b8;
+}
+
+.calendar-day.selected {
+  background: #e4f4ee;
+  box-shadow: inset 0 0 0 2px #0f766e;
+}
+
+.day-number {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.today-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #dc2626;
+}
+
+.day-stack {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reservation-pill,
+.more-pill {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  padding: 4px 6px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.reservation-pill {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.more-pill {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid #d4ddd8;
+  border-radius: 8px;
+  background: #eef4f0;
+  padding: 3px;
+}
+
+.segmented button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #526171;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.segmented button.active {
+  background: #ffffff;
+  color: #0f766e;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  color: #425466;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: 42px;
+  width: 100%;
+  border: 1px solid #cbd5d1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #111827;
+  padding: 0 11px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.checkbox-field input {
+  width: 18px;
+  height: 18px;
+  accent-color: #0f766e;
+}
+
+.recurrence-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #f8fbff;
+  padding: 12px;
+}
+
+.recurrence-panel p {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.login-logo-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.login-logo {
+  width: 112px;
+  height: 112px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.14);
+}
+
+.empty {
+  border: 1px dashed #cbd5d1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #607083;
+  padding: 14px;
+  font-size: 14px;
+}
+
+.conflict-warning,
+.availability-ok {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 8px;
+  padding: 11px 12px;
+  font-size: 13px;
+}
+
+.conflict-warning {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.conflict-warning strong {
+  font-size: 14px;
+}
+
+.availability-ok {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+  font-weight: 700;
+}
+
+.reservation-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  border: 1px solid #d8e0da;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.reservation-item.mine {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.reservation-time {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reservation-time strong {
+  color: #0f172a;
+  font-size: 16px;
+}
+
+.reservation-time span,
+.reservation-item p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.reservation-item h3 {
+  overflow-wrap: anywhere;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.reservation-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.icon-action {
+  min-height: 34px;
+  border: 1px solid #cbd5d1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #334155;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.icon-action:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.icon-action.danger {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.icon-action.strong-danger {
+  border-color: #b91c1c;
+  background: #dc2626;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.18);
+}
+
+.icon-action.strong-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.app-alert {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  width: min(92vw, 560px);
+  transform: translateX(-50%);
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+}
+
+.app-alert div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-alert strong {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.app-alert span {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.app-alert button {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  color: currentColor;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.app-alert button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.app-alert-ok {
+  border: 1px solid #86efac;
+  background: #166534;
+  color: #ffffff;
+}
+
+.app-alert-error {
+  border: 1px solid #fca5a5;
+  background: #991b1b;
+  color: #ffffff;
+}
+
+@media (max-width: 760px) {
+  .panel {
+    padding: 14px;
+  }
+
+  .calendar-head,
+  .account,
+  .section-title {
+    flex-direction: column;
+  }
+
+  .calendar-grid {
+    border-radius: 7px;
+  }
+
+  .weekday {
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .calendar-day {
+    min-height: 82px;
+    padding: 7px;
+  }
+
+  .reservation-pill {
+    width: 100%;
+    height: 6px;
+    padding: 0;
+    color: transparent;
+  }
+
+  .more-pill {
+    display: none;
+  }
+}
+
+/* Barra de nav móvil */
+.mobile-nav-scroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.mobile-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+.mobile-nav-item {
+  flex: 1 0 0%;
+  min-width: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  transition: color 150ms;
+  text-decoration: none;
+}
+/* En pantallas muy pequeñas (iPhone SE 320px) ocultamos el texto
+   para que los 5 iconos siempre quepan sin necesitar scroll */
+@media (max-width: 359px) {
+  .mobile-nav-label {
+    display: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .loan-sheet,
+  .loan-sheet * {
+    visibility: visible;
+  }
+
+  .loan-sheet {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+
+/* ========================= */
+/* Reservas en calendario */
+/* ========================= */
+
+.reservation-pill-accepted {
+  background: #e2e8f0;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.reservation-pill-mine {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  border: 1px solid #86efac !important;
+}
+
+.reservation-pill-pending {
+  background: linear-gradient(135deg, #f59e0b, #f97316) !important;
+  color: #ffffff !important;
+  border: 1px solid #ea580c !important;
+  box-shadow:
+    0 0 0 2px rgba(245, 158, 11, 0.18),
+    0 6px 14px rgba(249, 115, 22, 0.24);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.reservation-pill-mine.reservation-pill-pending {
+  background: linear-gradient(135deg, #16a34a, #f97316) !important;
+  color: #ffffff !important;
+  border: 2px solid #16a34a !important;
+  box-shadow:
+    0 0 0 2px rgba(22, 163, 74, 0.18),
+    0 6px 14px rgba(249, 115, 22, 0.22);
+}
+
+.reservation-pill-rejected {
+  background: #ffe4e6 !important;
+  color: #9f1239 !important;
+  border: 1px solid #fecdd3 !important;
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* ========================= */
+/* Tarjetas de agenda */
+/* ========================= */
+
+.reservation-item {
+  border-left: 5px solid #cbd5e1;
+}
+
+.reservation-item.mine {
+  background: #f0fdf4;
+  border-color: #86efac;
+  border-left-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.08);
+}
+
+.reservation-item-pending {
+  border-left-color: #f97316;
+  background: #fff7ed;
+  box-shadow: 0 10px 24px rgba(249, 115, 22, 0.12);
+}
+
+.reservation-item.mine.reservation-item-pending {
+  background: linear-gradient(135deg, #f0fdf4 0%, #fff7ed 100%);
+  border-color: #86efac;
+  border-left-color: #16a34a;
+  box-shadow:
+    0 0 0 2px rgba(22, 163, 74, 0.08),
+    0 10px 24px rgba(249, 115, 22, 0.12);
+}
+
+.reservation-item-accepted {
+  border-left-color: #64748b;
+}
+
+.reservation-item-accepted.mine {
+  border-left-color: #16a34a;
+}
+
+.reservation-item-rejected {
+  border-left-color: #e11d48;
+  background: #fff1f2;
+  opacity: 0.82;
+}

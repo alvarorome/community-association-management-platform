@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img" aria-labelledby="title desc">
+  <title id="title">Community Association Management Platform Architecture</title>
+  <desc id="desc">Residents and administrators use a Next.js and React frontend connected through a REST API to a Django REST Framework backend. Backend modules manage users, reservations, library loans, proposals and purchase requests, with PostgreSQL for hosted deployments and SQLite for local development.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset="1" stop-color="#edf3fb"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f2ff"/><stop offset="1" stop-color="#dceaff"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f8ef"/><stop offset="1" stop-color="#d7f0e2"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2edff"/><stop offset="1" stop-color="#e8e0ff"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#23344d" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#61758f"/></marker>
+    <style>
+      .h1{font:700 31px Arial,sans-serif;fill:#16263d}.sub{font:16px Arial,sans-serif;fill:#5e7088}.head{font:700 18px Arial,sans-serif;fill:#1e3554}.txt{font:15px Arial,sans-serif;fill:#3e526b}.small{font:13px Arial,sans-serif;fill:#63758d}.tag{font:700 13px Arial,sans-serif;fill:#315b91;letter-spacing:.5px}.line{fill:none;stroke:#71849d;stroke-width:3;marker-end:url(#arrow)}.card{stroke:#c9d6e5;stroke-width:1.5;rx:18;filter:url(#shadow)}
+    </style>
+  </defs>
+  <rect width="1280" height="790" rx="24" fill="url(#bg)"/>
+  <text x="640" y="55" class="h1" text-anchor="middle">Community Association Management Platform</text>
+  <text x="640" y="83" class="sub" text-anchor="middle">Full-stack web application · ICAI Service-Learning project</text>
+
+  <!-- User layer -->
+  <rect x="380" y="112" width="520" height="105" fill="#ffffff" class="card"/>
+  <text x="640" y="145" class="tag" text-anchor="middle">USER LAYER</text>
+  <text x="640" y="174" class="head" text-anchor="middle">Residents &amp; Association Administrators</text>
+  <text x="640" y="197" class="small" text-anchor="middle">Member portal · Reservations · Library · Proposals · Administration</text>
+
+  <path d="M640 217 V254" class="line"/>
+  <text x="660" y="241" class="small">Browser / HTTPS</text>
+
+  <!-- Frontend -->
+  <rect x="270" y="262" width="740" height="116" fill="url(#blue)" class="card"/>
+  <text x="640" y="293" class="tag" text-anchor="middle">PRESENTATION LAYER</text>
+  <text x="640" y="324" class="head" text-anchor="middle">Next.js 16 + React 19</text>
+  <text x="640" y="350" class="txt" text-anchor="middle">Static-export frontend · Page components · Auth context · Responsive interface</text>
+
+  <path d="M640 378 V414" class="line"/>
+  <rect x="505" y="416" width="270" height="46" rx="23" fill="#ffffff" stroke="#b7c8dc" stroke-width="1.5"/>
+  <text x="640" y="445" class="head" text-anchor="middle">REST API · JWT</text>
+  <path d="M640 462 V493" class="line"/>
+
+  <!-- Backend -->
+  <rect x="175" y="495" width="930" height="210" fill="url(#green)" class="card"/>
+  <text x="640" y="527" class="tag" text-anchor="middle">APPLICATION LAYER</text>
+  <text x="640" y="558" class="head" text-anchor="middle">Django + Django REST Framework</text>
+  <text x="640" y="581" class="small" text-anchor="middle">Business logic · Serializers · Permissions · OpenAPI / Swagger</text>
+
+  <g>
+    <rect x="205" y="604" width="160" height="72" rx="12" fill="#fff" stroke="#b6d9c6"/>
+    <text x="285" y="633" class="head" text-anchor="middle">Users</text><text x="285" y="654" class="small" text-anchor="middle">Profiles &amp; members</text>
+    <rect x="383" y="604" width="160" height="72" rx="12" fill="#fff" stroke="#b6d9c6"/>
+    <text x="463" y="633" class="head" text-anchor="middle">Reservations</text><text x="463" y="654" class="small" text-anchor="middle">Room calendar</text>
+    <rect x="561" y="604" width="160" height="72" rx="12" fill="#fff" stroke="#b6d9c6"/>
+    <text x="641" y="633" class="head" text-anchor="middle">Library</text><text x="641" y="654" class="small" text-anchor="middle">Catalogue &amp; loans</text>
+    <rect x="739" y="604" width="160" height="72" rx="12" fill="#fff" stroke="#b6d9c6"/>
+    <text x="819" y="633" class="head" text-anchor="middle">Proposals</text><text x="819" y="654" class="small" text-anchor="middle">Municipal plenary</text>
+    <rect x="917" y="604" width="160" height="72" rx="12" fill="#fff" stroke="#b6d9c6"/>
+    <text x="997" y="633" class="head" text-anchor="middle">Purchases</text><text x="997" y="654" class="small" text-anchor="middle">Requests &amp; status</text>
+  </g>
+
+  <!-- Data layer note -->
+  <path d="M640 705 V730" class="line"/>
+  <rect x="390" y="733" width="500" height="43" rx="12" fill="url(#purple)" stroke="#cfc3f3" stroke-width="1.5"/>
+  <text x="640" y="760" class="head" text-anchor="middle">PostgreSQL (hosted) · SQLite (local development)</text>
+</svg>
